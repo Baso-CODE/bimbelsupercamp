@@ -74,7 +74,7 @@ const HalamanKecCbtUgm = () => {
         {/* Canonical Link */}
         <link
           rel="canonical"
-          href={`https://supercampui.com/bimbingan-privat-cbt-ugm/${kecamatan.slug}`}
+          href={`https://bimbelsupercamp.com/bimbingan-privat-cbt-ugm/${kecamatan.slug}`}
         />
 
         {/* Open Graph (WhatsApp Preview) */}
@@ -89,11 +89,11 @@ const HalamanKecCbtUgm = () => {
         />
         <meta
           property="og:url"
-          content={`https://supercampui.com/bimbingan-privat-cbt-ugm/${kecamatan.slug}`}
+          content={`https://bimbelsupercamp.com/bimbingan-privat-cbt-ugm/${kecamatan.slug}`}
         />
         <meta
           property="og:image"
-          content="https://supercampui.com/images/banner.webp"
+          content="https://bimbelsupercamp.com/images/banner.webp"
         />
 
         {/* Schema Markup JSON-LD: Spek Tinggi untuk mendominasi Google Maps & Search Lokal */}
@@ -102,8 +102,8 @@ const HalamanKecCbtUgm = () => {
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             name: `Bimbel & Les Privat CBT UGM Edumatrix ${kecamatan.kecamatan}`,
-            image: "https://supercampui.com/images/banner.webp",
-            url: `https://supercampui.com/bimbingan-privat-cbt-ugm/${kecamatan.slug}`,
+            image: "https://bimbelsupercamp.com/images/banner.webp",
+            url: `https://bimbelsupercamp.com/bimbingan-privat-cbt-ugm/${kecamatan.slug}`,
             address: {
               "@type": "PostalAddress",
               addressLocality: kecamatan.kecamatan,

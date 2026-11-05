@@ -66,7 +66,7 @@ const HalamanKotaPtn = () => {
         />
         <link
           rel="canonical"
-          href={`https://supercampui.com/bimbel-masuk-ptn/${kota.slug}`}
+          href={`https://bimbelsupercamp.com/bimbel-masuk-ptn/${kota.slug}`}
         />
 
         {/* Open Graph */}
@@ -76,7 +76,7 @@ const HalamanKotaPtn = () => {
         />
         <meta
           property="og:image"
-          content="https://supercampui.com/images/banner.webp"
+          content="https://bimbelsupercamp.com/images/banner.webp"
         />
 
         {/* Script JSON-LD juga harus dibungkus aman */}

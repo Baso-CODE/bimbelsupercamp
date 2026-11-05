@@ -72,7 +72,7 @@ const HalamanKelSimakUi = () => {
 
         <link
           rel="canonical"
-          href={`https://supercampui.com/guru-les-privat-simak-ui/${kelurahan.slug}`}
+          href={`https://bimbelsupercamp.com/guru-les-privat-simak-ui/${kelurahan.slug}`}
         />
 
         {/* Open Graph (Optimal untuk WhatsApp Preview) */}
@@ -87,11 +87,11 @@ const HalamanKelSimakUi = () => {
         />
         <meta
           property="og:url"
-          content={`https://supercampui.com/guru-les-privat-simak-ui/${kelurahan.slug}`}
+          content={`https://bimbelsupercamp.com/guru-les-privat-simak-ui/${kelurahan.slug}`}
         />
         <meta
           property="og:image"
-          content="https://supercampui.com/images/banner.webp"
+          content="https://bimbelsupercamp.com/images/banner.webp"
         />
 
         {/* Schema Markup JSON-LD: Sangat kuat untuk SEO Lokal tingkat Kelurahan */}
@@ -100,8 +100,8 @@ const HalamanKelSimakUi = () => {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             name: `Bimbel & Les Privat SIMAK UI Edumatrix ${kelurahan.kelurahan}`,
-            image: "https://supercampui.com/images/banner.webp",
-            url: `https://supercampui.com/guru-les-privat-simak-ui/${kelurahan.slug}`,
+            image: "https://bimbelsupercamp.com/images/banner.webp",
+            url: `https://bimbelsupercamp.com/guru-les-privat-simak-ui/${kelurahan.slug}`,
             address: {
               "@type": "PostalAddress",
               addressLocality: kelurahan.kelurahan,

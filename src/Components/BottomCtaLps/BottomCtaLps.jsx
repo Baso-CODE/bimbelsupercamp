@@ -6,13 +6,13 @@ const BottomCtaLps = () => {
       name: "Kak Fina",
       phone: "6281311778441",
       display: "0813-1177-8441",
-      text: "Hallo, Ms. Fina https://supercampui.com , Saya ingin tanya mengenai privat Persiapan Masuk PTN.",
+      text: "Hallo, Ms. Fina https://bimbelsupercamp.com , Saya ingin tanya mengenai privat Persiapan Masuk PTN.",
     },
     {
       name: "Kak Nia",
       phone: "6282258689993",
       display: "0822-5868-9993",
-      text: "Hallo, Ms. Nia https://supercampui.com , Saya ingin tanya mengenai privat Persiapan Masuk PTN.",
+      text: "Hallo, Ms. Nia https://bimbelsupercamp.com , Saya ingin tanya mengenai privat Persiapan Masuk PTN.",
     },
   ];
 

@@ -17,7 +17,7 @@ const VideoScLps = () => {
       name: "Bimbel LPS",
       logo: {
         "@type": "ImageObject",
-        url: "https://supercampui.com/images/LOGO2.webp",
+        url: "https://bimbelsupercamp.com/images/LOGO2.webp",
       },
     },
   };

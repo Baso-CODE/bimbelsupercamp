@@ -74,7 +74,7 @@ const HalamanKabKedokteran = () => {
         {/* Canonical Link yang Bersih */}
         <link
           rel="canonical"
-          href={`https://supercampui.com/bimbingan-masuk-kedokteran/${kabupaten.slug}`}
+          href={`https://bimbelsupercamp.com/bimbingan-masuk-kedokteran/${kabupaten.slug}`}
         />
 
         {/* Open Graph (WhatsApp & Social Media) */}
@@ -89,11 +89,11 @@ const HalamanKabKedokteran = () => {
         />
         <meta
           property="og:url"
-          content={`https://supercampui.com/bimbingan-masuk-kedokteran/${kabupaten.slug}`}
+          content={`https://bimbelsupercamp.com/bimbingan-masuk-kedokteran/${kabupaten.slug}`}
         />
         <meta
           property="og:image"
-          content="https://supercampui.com/images/banner.webp"
+          content="https://bimbelsupercamp.com/images/banner.webp"
         />
 
         {/* Schema Markup JSON-LD: Sangat penting untuk otoritas SEO Lokal */}
@@ -102,8 +102,8 @@ const HalamanKabKedokteran = () => {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             name: `Bimbel & Les Privat Kedokteran Edumatrix ${kabupaten.kota_kabupaten}`,
-            image: "https://supercampui.com/images/banner.webp",
-            url: `https://supercampui.com/bimbingan-masuk-kedokteran/${kabupaten.slug}`,
+            image: "https://bimbelsupercamp.com/images/banner.webp",
+            url: `https://bimbelsupercamp.com/bimbingan-masuk-kedokteran/${kabupaten.slug}`,
             address: {
               "@type": "PostalAddress",
               addressLocality: kabupaten.kota_kabupaten,

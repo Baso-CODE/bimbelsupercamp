@@ -73,7 +73,7 @@ const HalamanKabCbtUgm = () => {
 
         <link
           rel="canonical"
-          href={`https://supercampui.com/bimbel-privat-cbt-ugm/${kabupaten.slug}`}
+          href={`https://bimbelsupercamp.com/bimbel-privat-cbt-ugm/${kabupaten.slug}`}
         />
 
         {/* Open Graph (WhatsApp & Social Media Preview) */}
@@ -88,11 +88,11 @@ const HalamanKabCbtUgm = () => {
         />
         <meta
           property="og:url"
-          content={`https://supercampui.com/bimbel-privat-cbt-ugm/${kabupaten.slug}`}
+          content={`https://bimbelsupercamp.com/bimbel-privat-cbt-ugm/${kabupaten.slug}`}
         />
         <meta
           property="og:image"
-          content="https://supercampui.com/images/banner.webp"
+          content="https://bimbelsupercamp.com/images/banner.webp"
         />
 
         {/* Schema Markup JSON-LD: Sangat penting untuk dominasi SEO Lokal Kabupaten */}
@@ -101,8 +101,8 @@ const HalamanKabCbtUgm = () => {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             name: `Bimbel & Les Privat CBT UGM Edumatrix ${kabupaten.kota_kabupaten}`,
-            image: "https://supercampui.com/images/banner.webp",
-            url: `https://supercampui.com/bimbel-privat-cbt-ugm/${kabupaten.slug}`,
+            image: "https://bimbelsupercamp.com/images/banner.webp",
+            url: `https://bimbelsupercamp.com/bimbel-privat-cbt-ugm/${kabupaten.slug}`,
             address: {
               "@type": "PostalAddress",
               addressLocality: kabupaten.kota_kabupaten,

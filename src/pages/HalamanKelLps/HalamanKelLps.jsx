@@ -77,7 +77,7 @@ const HalamanKelLps = () => {
         {/* Canonical Link */}
         <link
           rel="canonical"
-          href={`https://supercampui.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`}
+          href={`https://bimbelsupercamp.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`}
         />
 
         {/* Open Graph (Social Media & WhatsApp) */}
@@ -92,11 +92,11 @@ const HalamanKelLps = () => {
         />
         <meta
           property="og:url"
-          content={`https://supercampui.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`}
+          content={`https://bimbelsupercamp.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`}
         />
         <meta
           property="og:image"
-          content="https://supercampui.com/images/banner.webp"
+          content="https://bimbelsupercamp.com/images/banner.webp"
         />
 
         {/* Schema Markup JSON-LD - Sangat Kuat untuk SEO Lokal */}
@@ -105,8 +105,8 @@ const HalamanKelLps = () => {
             "@context": "https://schema.org",
             "@type": "EducationalOrganization",
             name: `Bimbel & Les Privat Edumatrix ${kelurahan.kelurahan}`,
-            image: "https://supercampui.com/images/banner.webp",
-            url: `https://supercampui.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`,
+            image: "https://bimbelsupercamp.com/images/banner.webp",
+            url: `https://bimbelsupercamp.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`,
             telephone: "+6282258689993",
             address: {
               "@type": "PostalAddress",

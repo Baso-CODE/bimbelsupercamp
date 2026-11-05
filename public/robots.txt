@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://supercampui.com/sitemap.xml
+Sitemap: https://bimbelsupercamp.com/sitemap.xml
