@@ -1,8 +1,8 @@
-import axios from "axios";
-import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { useParams } from "react-router-dom";
 
-import { useLocation, useParams } from "react-router-dom";
+import { formatNamaWilayah } from "../../utils/formatNamaWilayah";
+
 import AlumniKedokteranLps from "../../Components/AlumniKedokteranLps/AlumniKedokteranLps";
 import AlumniPtnLps from "../../Components/AlumniPTNLPS/AlumniPTNLPS";
 import BenefitScLps from "../../Components/BenefitScLPS/BenefitScLPS";
@@ -26,122 +26,140 @@ import VenueScLps from "../../Components/VenueScLps/VenueScLps";
 import VideoScLps from "../../Components/VideoScLps/VideoScLps";
 import WaktuPelaksanaanSc from "../../Components/WaktuPelaksanaanSc/WaktuPelaksanaanSc";
 
+const DOMAIN = "https://bimbelsupercamp.com";
+
 const HalamanKelLps = () => {
+  // =========================================
+  // AMBIL PARAMETER URL
+  // =========================================
   const { kelSlug } = useParams();
-  const [kelurahan, setKelurahan] = useState([]);
 
-  function useQuery() {
-    const { search } = useLocation();
-    return useMemo(() => new URLSearchParams(search), [search]);
-  }
+  // =========================================
+  // FORMAT NAMA KELURAHAN DARI SLUG
+  // =========================================
+  const namaKelurahan = formatNamaWilayah(kelSlug);
 
-  const query = useQuery();
+  // =========================================
+  // SLUG UNTUK CANONICAL
+  // =========================================
+  const slugKelurahan = String(kelSlug || "")
+    .trim()
+    .toLowerCase();
 
-  useEffect(() => {
-    const axiosJWT = axios.create();
-    const getKelurahan = async () => {
-      const response = await axiosJWT.get(
-        `https://apilps.edusmart-indonesia.com/kelurahankec/${kelSlug}`,
-        {
-          headers: {
-            Authorization: `Bearer`,
-          },
-        },
-      );
-      setKelurahan(response.data);
-    };
-    getKelurahan(kelSlug);
-  }, [kelSlug, query]);
+  const canonicalUrl = `${DOMAIN}/bimbingan-privat-supercamp-utbk-snbt/${encodeURIComponent(slugKelurahan)}`;
+
+  // =========================================
+  // SEO METADATA
+  // =========================================
+  const pageTitle = `Bimbel UTBK SNBT ${namaKelurahan} | Les Privat & Supercamp`;
+
+  const pageDescription = `Persiapan UTBK SNBT di ${namaKelurahan} bersama Bimbel Supercamp. Program les privat dan karantina intensif untuk masuk PTN favorit serta Kedokteran.`;
+
+  // =========================================
+  // STRUCTURED DATA
+  // =========================================
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: pageTitle,
+    description: pageDescription,
+    url: canonicalUrl,
+    inLanguage: "id-ID",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Bimbel Supercamp",
+      url: `${DOMAIN}/`,
+    },
+  };
 
   return (
     <>
+      {/* ===================================== */}
+      {/* SEO METADATA */}
+      {/* ===================================== */}
       <Helmet>
-        {/* Basic SEO - Menggabungkan Bimbel & Les Privat di Level Kelurahan */}
-        <title>
-          Bimbel & Les Privat {kelurahan.kelurahan} 2026 - Supercamp Karantina
-          PTN
-        </title>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{pageTitle}</title>
 
-        {/* Meta Description - Mengandung Keyword Lokasi Kelurahan, Jalur Masuk, & CTA */}
-        <meta
-          name="description"
-          content={`Bimbel & Les Privat di ${kelurahan.kelurahan} 2026. Persiapan intensif masuk Kedokteran, UI, UGM, & ITB via SIMAK UI, CBT UGM, & SNBT. Guru privat ke rumah atau online di wilayah ${kelurahan.kelurahan}. Daftar Sekarang!`}
-        />
+        <meta name="description" content={pageDescription} />
+
         <meta
           name="keywords"
-          content={`bimbel les privat ${kelurahan.kelurahan}, bimbel ptn ${kelurahan.kelurahan}, les privat kedokteran ${kelurahan.kelurahan}, guru privat ke rumah ${kelurahan.kelurahan}, karantina ptn ${kelurahan.kelurahan}, bimbingan belajar ${kelurahan.kelurahan}`}
+          content={`bimbel utbk snbt ${namaKelurahan}, les privat ${namaKelurahan}, bimbel masuk ptn ${namaKelurahan}, supercamp ${namaKelurahan}, bimbel kedokteran ${namaKelurahan}`}
         />
 
-        {/* Canonical Link */}
-        <link
-          rel="canonical"
-          href={`https://bimbelsupercamp.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`}
-        />
+        <link rel="canonical" href={canonicalUrl} />
 
-        {/* Open Graph (Social Media & WhatsApp) */}
+        <meta name="robots" content="index, follow" />
+
+        {/* OPEN GRAPH */}
         <meta property="og:type" content="website" />
-        <meta
-          property="og:title"
-          content={`Bimbel & Les Privat di ${kelurahan.kelurahan} - Lolos PTN & Kedokteran`}
-        />
-        <meta
-          property="og:description"
-          content={`Program Bimbel & Les Privat terbaik untuk sukses masuk Kedokteran & PTN Favorit di wilayah ${kelurahan.kelurahan}.`}
-        />
-        <meta
-          property="og:url"
-          content={`https://bimbelsupercamp.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`}
-        />
-        <meta
-          property="og:image"
-          content="https://bimbelsupercamp.com/images/banner.webp"
-        />
 
-        {/* Schema Markup JSON-LD - Sangat Kuat untuk SEO Lokal */}
+        <meta property="og:title" content={pageTitle} />
+
+        <meta property="og:description" content={pageDescription} />
+
+        <meta property="og:url" content={canonicalUrl} />
+
+        <meta property="og:image" content={`${DOMAIN}/images/banner.webp`} />
+
+        <meta property="og:locale" content="id_ID" />
+
+        {/* TWITTER CARD */}
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta name="twitter:title" content={pageTitle} />
+
+        <meta name="twitter:description" content={pageDescription} />
+
+        <meta name="twitter:image" content={`${DOMAIN}/images/banner.webp`} />
+
+        {/* JSON-LD */}
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            name: `Bimbel & Les Privat Edumatrix ${kelurahan.kelurahan}`,
-            image: "https://bimbelsupercamp.com/images/banner.webp",
-            url: `https://bimbelsupercamp.com/bimbingan-privat-supercamp-utbk-snbt/${kelurahan.slug}`,
-            telephone: "+6282258689993",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: kelurahan.kelurahan,
-              addressCountry: "ID",
-            },
-            description: `Pusat Bimbel dan Les Privat terbaik di kelurahan ${kelurahan.kelurahan} untuk bimbingan intensif masuk Fakultas Kedokteran dan PTN unggulan.`,
-          })}
+          {JSON.stringify(structuredData)}
         </script>
       </Helmet>
 
+      {/* ===================================== */}
+      {/* JUMBOTRON */}
+      {/* ===================================== */}
       <JumbotronLps />
+
+      {/* ===================================== */}
+      {/* SEO CONTENT */}
+      {/* ===================================== */}
       <div className="parent-text-seo-lps">
         <h1 className="text-seo-lps">
-          Bimbel Les Privat & Supercamp UTBK SNBT di {kelurahan.kelurahan}
+          Bimbel Les Privat & Supercamp UTBK SNBT di{" "}
+          <span className="highlight-city">{namaKelurahan}</span>
         </h1>
+
         <p className="desk-seo-lps">
-          Bimbel LPS adalah solusi terbaik untuk Anda yang membutuhkan layanan
-          intensif privat persiapan UTBK SNBT dan Bimbel Karantina Masuk PTN &
-          Kedokteran. Kami hadir untuk mendampingi Anda Sukses Masuk PTN Impian.
-          Dengan pendampingan yang intensif dari master teacher berkompeten dan
-          berpengalaman, setiap tahunnya ratusan siswa berhasil lolos masuk
-          jurusan yang dicita-citakan.
+          Bimbel LPS adalah solusi bagi Anda yang membutuhkan layanan intensif
+          privat untuk persiapan UTBK SNBT dan program karantina masuk PTN serta
+          Kedokteran. Kami hadir untuk mendampingi siswa dalam mempersiapkan
+          seleksi masuk perguruan tinggi impian.
           <br />
           <br />
-          Bagi kami setiap siswa memiliki potensi belajarnya masing - masing
-          yang dapat dikembangkan untuk kemudian bisa sukses meraih target
-          jurusan dan PTN yang diinginkan. Kami percaya bahwa setiap siswa akan
-          bisa membangkitkan potensi dan bakatnya dengan terus berlatih dan
-          mendapat pendampingan belajar yang tepat serta maksimal. Bimbel LPS
-          dengan layanan program yang sudah proven dan beragam pilihan paket
-          belajar yang bisa dipilih siap menjadi pilihan terbaik Anda. Bersama
-          Bimbel LPS - Sukses Raih PTN Impian.
+          Melalui program belajar terarah, latihan soal, dan pendampingan tutor
+          berpengalaman, Bimbel Supercamp membantu siswa meningkatkan kesiapan
+          menghadapi UTBK SNBT maupun seleksi mandiri perguruan tinggi.
+          <br />
+          <br />
+          Setiap siswa memiliki kebutuhan belajar yang berbeda. Karena itu, kami
+          menyediakan pilihan program pembelajaran intensif yang dapat
+          disesuaikan dengan target jurusan dan perguruan tinggi.
+          <br />
+          <br />
+          <strong>
+            Bersama Bimbel Supercamp, persiapkan langkah menuju PTN impian mulai
+            dari {namaKelurahan}.
+          </strong>
         </p>
       </div>
+
+      {/* ===================================== */}
+      {/* KOMPONEN HALAMAN */}
+      {/* ===================================== */}
       <LulusanLps />
       <AlumniKedokteranLps />
       <AlumniPtnLps />
@@ -161,7 +179,6 @@ const HalamanKelLps = () => {
       <TestimoniLps />
       <TestimoniLps2 />
       <ListAlumni />
-      {/* <ListKabLps /> */}
       <FaqScLps />
       <BottomCtaLps />
     </>

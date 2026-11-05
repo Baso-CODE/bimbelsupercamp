@@ -1,7 +1,5 @@
-import axios from "axios";
-import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import AlumniKedokteranLps from "../../Components/AlumniKedokteranLps/AlumniKedokteranLps";
 import AlumniPtnLps from "../../Components/AlumniPTNLPS/AlumniPTNLPS";
 import BenefitScLps from "../../Components/BenefitScLPS/BenefitScLPS";
@@ -24,105 +22,139 @@ import TestimoniLps2 from "../../Components/TestimoniLps2/TestimoniLps2";
 import VenueScLps from "../../Components/VenueScLps/VenueScLps";
 import VideoScLps from "../../Components/VideoScLps/VideoScLps";
 import WaktuPelaksanaanSc from "../../Components/WaktuPelaksanaanSc/WaktuPelaksanaanSc";
+import formatNamaWilayah from "../../utils/formatNamaWilayah";
+
+const DOMAIN = "https://bimbelsupercamp.com";
 
 const HalamanKecKedokteran = () => {
-  const { id, kecSlug } = useParams();
-  const [kecamatan, setKecamatan] = useState([]);
+  // =========================================
+  // AMBIL SLUG KECAMATAN DARI URL
+  // =========================================
+  const { kecSlug } = useParams();
 
-  function useQuery() {
-    const { search } = useLocation();
-    return useMemo(() => new URLSearchParams(search), [search]);
-  }
+  // =========================================
+  // FORMAT NAMA KECAMATAN
+  // =========================================
+  const namaKecamatan = formatNamaWilayah(kecSlug);
 
-  const query = useQuery();
-  const axiosJWT = axios.create();
+  // =========================================
+  // CANONICAL URL
+  // =========================================
+  const slugKecamatan = String(kecSlug || "")
+    .trim()
+    .toLowerCase();
 
-  useEffect(() => {
-    const getKecamatan = async () => {
-      const response = await axiosJWT.get(
-        `https://apilps.edusmart-indonesia.com/kecamatankab/${kecSlug}`,
-        {
-          headers: {
-            Authorization: `Bearer`,
-          },
-        },
-      );
-      setKecamatan(response.data);
-    };
-    getKecamatan(id);
-  }, [id, query, axiosJWT, kecSlug]);
+  const canonicalUrl = `${DOMAIN}/bimbel-les-privat-masuk-kedokteran/${encodeURIComponent(slugKecamatan)}`;
+
+  // =========================================
+  // SEO METADATA
+  // =========================================
+  const pageTitle = `Bimbel Masuk Kedokteran ${namaKecamatan} | Les Privat FK`;
+
+  const pageDescription = `Persiapan masuk Fakultas Kedokteran untuk siswa di ${namaKecamatan} bersama Bimbel Supercamp. Program les privat, latihan soal, dan belajar intensif untuk seleksi FK UI, UGM, UNAIR, serta PTN favorit.`;
+
+  // =========================================
+  // STRUCTURED DATA
+  // =========================================
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: pageTitle,
+    description: pageDescription,
+    url: canonicalUrl,
+    inLanguage: "id-ID",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Bimbel Supercamp",
+      url: `${DOMAIN}/`,
+    },
+  };
+
   return (
     <>
+      {/* ===================================== */}
+      {/* SEO METADATA */}
+      {/* ===================================== */}
       <Helmet>
-        {/* Fix Title: Menggunakan satu string utuh agar tidak error di React Helmet */}
-        <title>{`Bimbel & Les Privat Kedokteran ${kecamatan.kecamatan} 2026 - Lolos FK #1`}</title>
+        <title>{pageTitle}</title>
 
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content={pageDescription} />
 
-        {/* Meta Description: Hybrid Keyword (Bimbel + Les Privat) + Lokasi Kecamatan */}
-        <meta
-          name="description"
-          content={`Bimbel & Les Privat khusus masuk Kedokteran di ${kecamatan.kecamatan} terbaik. Program intensif lulus FK UI, UGM, UNAIR, & ITB. Guru datang ke rumah wilayah ${kecamatan.kecamatan} atau Online. Daftar sekarang di Edumatrix!`}
-        />
         <meta
           name="keywords"
-          content={`bimbel kedokteran ${kecamatan.kecamatan}, les privat kedokteran ${kecamatan.kecamatan}, bimbingan belajar kedokteran ${kecamatan.kecamatan}, karantina ptn ${kecamatan.kecamatan}, guru privat ke rumah`}
+          content={`bimbel kedokteran ${namaKecamatan}, les privat kedokteran ${namaKecamatan}, bimbel masuk fk ${namaKecamatan}, persiapan masuk kedokteran ${namaKecamatan}, supercamp kedokteran`}
         />
 
-        <link
-          rel="canonical"
-          href={`https://bimbelsupercamp.com/bimbel-les-privat-masuk-kedokteran/${kecamatan.slug}`}
-        />
+        <link rel="canonical" href={canonicalUrl} />
 
-        {/* Open Graph (WhatsApp & Social Media) */}
+        <meta name="robots" content="index, follow" />
+
+        {/* ===================================== */}
+        {/* OPEN GRAPH */}
+        {/* ===================================== */}
         <meta property="og:type" content="website" />
-        <meta
-          property="og:title"
-          content={`Bimbel & Les Privat Kedokteran di ${kecamatan.kecamatan} - Bimbel LPS`}
-        />
-        <meta
-          property="og:description"
-          content={`Persiapan intensif masuk Fakultas Kedokteran bersama spesialis Bimbel & Les Privat di ${kecamatan.kecamatan}.`}
-        />
-        <meta
-          property="og:url"
-          content={`https://bimbelsupercamp.com/bimbel-les-privat-masuk-kedokteran/${kecamatan.slug}`}
-        />
-        <meta
-          property="og:image"
-          content="https://bimbelsupercamp.com/images/banner.webp"
-        />
 
-        {/* Schema Markup JSON-LD: Sangat kuat untuk SEO Lokal tingkat Kecamatan */}
+        <meta property="og:title" content={pageTitle} />
+
+        <meta property="og:description" content={pageDescription} />
+
+        <meta property="og:url" content={canonicalUrl} />
+
+        <meta property="og:image" content={`${DOMAIN}/images/banner.webp`} />
+
+        <meta property="og:locale" content="id_ID" />
+
+        {/* ===================================== */}
+        {/* TWITTER CARD */}
+        {/* ===================================== */}
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta name="twitter:title" content={pageTitle} />
+
+        <meta name="twitter:description" content={pageDescription} />
+
+        <meta name="twitter:image" content={`${DOMAIN}/images/banner.webp`} />
+
+        {/* ===================================== */}
+        {/* JSON-LD */}
+        {/* ===================================== */}
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            name: `Bimbel & Les Privat Kedokteran Edumatrix ${kecamatan.kecamatan}`,
-            image: "https://bimbelsupercamp.com/images/banner.webp",
-            url: `https://bimbelsupercamp.com/bimbel-les-privat-masuk-kedokteran/${kecamatan.slug}`,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: kecamatan.kecamatan,
-              addressCountry: "ID",
-            },
-            description: `Lembaga Bimbel dan Les Privat spesialis persiapan masuk Fakultas Kedokteran PTN Favorit untuk wilayah ${kecamatan.kecamatan}.`,
-          })}
+          {JSON.stringify(structuredData)}
         </script>
       </Helmet>
+
+      {/* ===================================== */}
+      {/* JUMBOTRON */}
+      {/* ===================================== */}
       <JumbotronLps />
+
+      {/* ===================================== */}
+      {/* SEO CONTENT */}
+      {/* ===================================== */}
       <div className="parent-text-seo-lps">
         <h1 className="text-seo-lps">
-          Bimbingan Masuk Kedokteran {kecamatan.kecamatan} Terbaik - Program
-          Belajar Fokus Kedokteran UI dan PTN Favorit
+          Bimbel Masuk Kedokteran di{" "}
+          <span className="highlight-city">{namaKecamatan}</span> - Program
+          Intensif Persiapan FK dan PTN Favorit
         </h1>
+
         <p className="desk-seo-lps">
-          Bimbel Masuk Kedokteran Terbaik Berpengalaman. Intensif Privat Sukses
-          Masuk PTN, Modul UTBK SNBT Lengkap, Tryout UTBK Online, Konsultasi
-          Jurusan dan PTN, Privat Semua Subtes UTBK, Report Progress
+          Persiapkan diri menghadapi seleksi masuk Fakultas Kedokteran bersama{" "}
+          <strong>Bimbel Supercamp</strong> untuk siswa di {namaKecamatan}.
+          Program pembelajaran meliputi persiapan materi ujian, latihan soal,
+          evaluasi kemampuan, serta pendampingan tutor berpengalaman.
+          <br />
+          <br />
+          Melalui program les privat dan Supercamp intensif, siswa dapat
+          meningkatkan kesiapan menghadapi UTBK SNBT maupun seleksi mandiri
+          Fakultas Kedokteran UI, UGM, UNAIR, UNPAD, dan perguruan tinggi
+          favorit lainnya.
         </p>
       </div>
+
+      {/* ===================================== */}
+      {/* KOMPONEN HALAMAN */}
+      {/* ===================================== */}
       <LulusanLps />
       <AlumniKedokteranLps />
       <AlumniPtnLps />

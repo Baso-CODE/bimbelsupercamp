@@ -1,7 +1,5 @@
-import axios from "axios";
-import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { useLocation, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import AlumniKedokteranLps from "../../Components/AlumniKedokteranLps/AlumniKedokteranLps";
 import AlumniPtnLps from "../../Components/AlumniPTNLPS/AlumniPTNLPS";
 import BenefitScLps from "../../Components/BenefitScLPS/BenefitScLPS";
@@ -25,87 +23,135 @@ import TutorLpsSc from "../../Components/TutorLpsSc/TutorLpsSc";
 import VenueScLps from "../../Components/VenueScLps/VenueScLps";
 import VideoScLps from "../../Components/VideoScLps/VideoScLps";
 import WaktuPelaksanaanSc from "../../Components/WaktuPelaksanaanSc/WaktuPelaksanaanSc";
+import formatNamaWilayah from "../../utils/formatNamaWilayah";
+
+const DOMAIN = "https://bimbelsupercamp.com";
 
 const HalamanKotaPtn = () => {
+  // =========================================
+  // AMBIL SLUG KOTA DARI URL
+  // =========================================
   const { id } = useParams();
-  const [kota, setKota] = useState([]);
 
-  function useQuery() {
-    const { search } = useLocation();
-    return useMemo(() => new URLSearchParams(search), [search]);
-  }
+  // =========================================
+  // FORMAT NAMA KOTA
+  // =========================================
+  const namaKota = formatNamaWilayah(id);
 
-  const query = useQuery();
+  // =========================================
+  // CANONICAL URL
+  // =========================================
+  const slugKota = String(id || "")
+    .trim()
+    .toLowerCase();
 
-  useEffect(() => {
-    const axiosJWT = axios.create();
-    const getKota = async () => {
-      const response = await axiosJWT.get(
-        `https://apilps.edusmart-indonesia.com/kota/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer`,
-          },
-        },
-      );
-      setKota(response.data);
-    };
-    getKota(id);
-  }, [id, query]);
+  const canonicalUrl = `${DOMAIN}/les-privat-masuk-ptn/${encodeURIComponent(slugKota)}`;
+
+  // =========================================
+  // SEO METADATA
+  // =========================================
+  const pageTitle = `Bimbel Masuk PTN ${namaKota} | Les Privat UTBK SNBT`;
+
+  const pageDescription = `Persiapan masuk PTN favorit untuk siswa di ${namaKota} bersama Bimbel Supercamp. Program les privat UTBK SNBT, latihan soal, dan bimbingan intensif untuk seleksi perguruan tinggi.`;
+
+  // =========================================
+  // STRUCTURED DATA
+  // =========================================
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: pageTitle,
+    description: pageDescription,
+    url: canonicalUrl,
+    inLanguage: "id-ID",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Bimbel Supercamp",
+      url: `${DOMAIN}/`,
+    },
+  };
+
   return (
     <>
+      {/* ===================================== */}
+      {/* SEO METADATA */}
+      {/* ===================================== */}
       <Helmet>
-        {/* Perbaikan Title: Masukkan variabel ke dalam template literal di dalam kurung kurawal */}
-        <title>{`Bimbel & Les Privat Masuk PTN ${kota.kota} 2026 - Lolos Kedokteran #1`}</title>
+        <title>{pageTitle}</title>
 
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-          name="description"
-          content={`Bimbel & Les Privat Masuk PTN terbaik di ${kota.kota}. Program intensif UTBK SNBT, SIMAK UI, & CBT UGM 2026. Spesialis tembus Kedokteran & PTN Favorit.`}
-        />
-        <link
-          rel="canonical"
-          href={`https://bimbelsupercamp.com/bimbel-masuk-ptn/${kota.slug}`}
-        />
+        <meta name="description" content={pageDescription} />
 
-        {/* Open Graph */}
-        <meta
-          property="og:title"
-          content={`Bimbel & Les Privat Masuk PTN di ${kota.kota} - Bimbel LPS`}
-        />
-        <meta
-          property="og:image"
-          content="https://bimbelsupercamp.com/images/banner.webp"
-        />
+        <link rel="canonical" href={canonicalUrl} />
 
-        {/* Script JSON-LD juga harus dibungkus aman */}
+        <meta name="robots" content="index, follow" />
+
+        {/* ===================================== */}
+        {/* OPEN GRAPH */}
+        {/* ===================================== */}
+        <meta property="og:type" content="website" />
+
+        <meta property="og:site_name" content="Bimbel Supercamp" />
+
+        <meta property="og:title" content={pageTitle} />
+
+        <meta property="og:description" content={pageDescription} />
+
+        <meta property="og:url" content={canonicalUrl} />
+
+        <meta property="og:image" content={`${DOMAIN}/images/banner.webp`} />
+
+        <meta property="og:locale" content="id_ID" />
+
+        {/* ===================================== */}
+        {/* TWITTER CARD */}
+        {/* ===================================== */}
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <meta name="twitter:title" content={pageTitle} />
+
+        <meta name="twitter:description" content={pageDescription} />
+
+        <meta name="twitter:image" content={`${DOMAIN}/images/banner.webp`} />
+
+        {/* ===================================== */}
+        {/* JSON-LD */}
+        {/* ===================================== */}
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            name: `Bimbel & Les Privat Edumatrix ${kota.kota}`,
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: kota.kota,
-              addressCountry: "ID",
-            },
-          })}
+          {JSON.stringify(structuredData)}
         </script>
       </Helmet>
 
+      {/* ===================================== */}
+      {/* JUMBOTRON */}
+      {/* ===================================== */}
       <JumbotronLps />
+
+      {/* ===================================== */}
+      {/* SEO CONTENT */}
+      {/* ===================================== */}
       <div className="parent-text-seo-lps">
         <h1 className="text-seo-lps">
-          Bimbel Masuk PTN di {kota.kota} - Program Intensif Privat UTBK SNBT
-          Spesialis Masuk PTN
+          Bimbel Masuk PTN di <span className="highlight-city">{namaKota}</span>{" "}
+          – Les Privat Intensif UTBK SNBT
         </h1>
+
         <p className="desk-seo-lps">
-          Bimbel Masuk PTN di {kota.kota} Terbaik Berpengalaman. Intensif Privat
-          Sukses Masuk PTN, Modul UTBK SNBT Lengkap, Tryout UTBK Online,
-          Konsultasi Jurusan dan PTN, Privat Semua Subtes UTBK, Report Progress
+          Persiapkan diri menghadapi seleksi masuk perguruan tinggi bersama{" "}
+          <strong>Bimbel Supercamp</strong> untuk siswa di {namaKota}. Kami
+          menyediakan program les privat UTBK SNBT, latihan soal, evaluasi
+          kemampuan, serta pendampingan belajar intensif untuk membantu siswa
+          mempersiapkan seleksi masuk PTN favorit.
+          <br />
+          <br />
+          Melalui program Supercamp dan les privat, siswa dapat belajar dengan
+          strategi yang disesuaikan dengan kemampuan, target jurusan, dan
+          perguruan tinggi yang ingin dituju.
         </p>
       </div>
+
+      {/* ===================================== */}
+      {/* KOMPONEN HALAMAN */}
+      {/* ===================================== */}
       <LulusanLps />
       <AlumniKedokteranLps />
       <AlumniPtnLps />
