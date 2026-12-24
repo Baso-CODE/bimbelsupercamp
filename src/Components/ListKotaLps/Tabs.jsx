@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-export default ({ children }) => {
+export default function Tabs({ children }) {
   const [selected, setSelected] = useState(0);
 
   const buttons = children.map((child, index) => (
@@ -18,4 +18,4 @@ export default ({ children }) => {
   );
 
   return [buttons, content];
-};
+}

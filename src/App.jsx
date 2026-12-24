@@ -38,18 +38,18 @@ import HomePage from "./pages/Homepage/HomePage";
 import NotFound from "./pages/NotFound/NotFound";
 import { Registrasi } from "./pages/Registrasi/Registrasi";
 
+function ScrollToTop() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return null;
+}
+
 function App() {
   const [progress, setProgress] = useState(0);
-
-  const ScrollToTop = () => {
-    const location = useLocation();
-
-    useEffect(() => {
-      window.scrollTo(0, 0);
-    }, [location]);
-
-    return null;
-  };
 
   return (
     <>

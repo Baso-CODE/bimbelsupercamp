@@ -25,6 +25,7 @@ import VenueScLps from "../../Components/VenueScLps/VenueScLps";
 import VideoScLps from "../../Components/VideoScLps/VideoScLps";
 import WaktuPelaksanaanSc from "../../Components/WaktuPelaksanaanSc/WaktuPelaksanaanSc";
 import formatNamaWilayah from "../../utils/formatNamaWilayah";
+import { jsonLdString } from "../../helper/security/jsonLd";
 
 const DOMAIN = "https://bimbelsupercamp.com";
 
@@ -118,7 +119,7 @@ const HalamanKabLps = () => {
         {/* JSON-LD */}
         {/* ===================================== */}
         <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
+          {jsonLdString(structuredData)}
         </script>
       </Helmet>
 

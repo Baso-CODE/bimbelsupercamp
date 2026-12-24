@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import logo_lps from "../../assets/logo_lps.webp";
 import imgCtaFooter from "../../assets/new/CTA_les privat utbk snbt.jpeg";
 import "./Footer.css";
@@ -73,11 +73,7 @@ const createWhatsappLink = (cs, program = "Supercamp UTBK SNBT") => {
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const [admins, setAdmins] = useState(customerServices);
-
-  useEffect(() => {
-    setAdmins(getRotatedCustomerServices());
-  }, []);
+  const [admins] = useState(getRotatedCustomerServices);
 
   // CTA utama mengikuti CS yang berada di urutan pertama.
   const primaryCS = admins[0];

@@ -5,7 +5,7 @@ import {
   faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./BottomCtaLps.css";
 
 const WEBSITE_URL = "https://bimbelsupercamp.com/";
@@ -75,11 +75,7 @@ const createWhatsappLink = (admin) => {
 };
 
 const BottomCtaLps = () => {
-  const [admins, setAdmins] = useState(customerServices);
-
-  useEffect(() => {
-    setAdmins(getRotatedCustomerServices());
-  }, []);
+  const [admins] = useState(getRotatedCustomerServices);
 
   return (
     <section className="box-cta-bottom" aria-labelledby="sc-bottom-cta-title">
