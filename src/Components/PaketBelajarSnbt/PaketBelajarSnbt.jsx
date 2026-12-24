@@ -7,7 +7,7 @@ const PaketBelajarSnbt = () => {
   return (
     <React.Fragment>
       <div className="parent-container-paket-snbt">
-        <h1 className="main-title-paket-snbt">PROGRAM UNGGULAN UTBK SNBT</h1>
+        <h2 className="main-title-paket-snbt">PROGRAM UNGGULAN UTBK SNBT</h2>
         <div className="container-paket-snbt">
           <div className="card-paket-snbt">
             <div className="title-paket-snbt">

@@ -35,6 +35,7 @@ import HalamanKelSimakUi from "./pages/HalamanSimakUi/HalamanKelSimakUi";
 import HalamanKotaSimakUi from "./pages/HalamanSimakUi/HalamanKotaSimakUi";
 import HalamanSimakUi from "./pages/HalamanSimakUi/HalamanSimakUi";
 import HomePage from "./pages/Homepage/HomePage";
+import RouteCanonical from "./helper/seo/RouteCanonical";
 import NotFound from "./pages/NotFound/NotFound";
 import { Registrasi } from "./pages/Registrasi/Registrasi";
 
@@ -55,6 +56,7 @@ function App() {
     <>
       <BrowserRouter>
         <ScrollToTop />
+        <RouteCanonical />
         <NavbarLps />
         <LoadingBar
           color="white"
