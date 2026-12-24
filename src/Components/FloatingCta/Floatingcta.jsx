@@ -61,14 +61,12 @@ const getRotatedCustomerServices = () => {
 const Floatingcta = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [rotatedCS, setRotatedCS] = useState(customerServices);
+  const [rotatedCS] = useState(getRotatedCustomerServices);
 
   const containerRef = useRef(null);
   const closeTimerRef = useRef(null);
 
   useEffect(() => {
-    setRotatedCS(getRotatedCustomerServices());
-
     return () => {
       if (closeTimerRef.current) {
         clearTimeout(closeTimerRef.current);

@@ -7,7 +7,7 @@ import {
   faShieldHalved,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import "./Registrasi.css";
 
@@ -119,13 +119,9 @@ const createWhatsappLink = (data, cs) => {
 };
 
 export const Registrasi = () => {
-  const [rotation, setRotation] = useState(null);
+  const [rotation, setRotation] = useState(getRotationIndex);
   const [lastSubmission, setLastSubmission] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    setRotation(getRotationIndex());
-  }, []);
 
   const activeCS = rotation !== null ? customerServices[rotation] : null;
 

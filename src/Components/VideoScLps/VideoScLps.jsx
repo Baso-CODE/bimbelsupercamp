@@ -2,6 +2,7 @@ import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
 import "./VideoScLps.css";
+import { jsonLdString } from "../../helper/security/jsonLd";
 
 const videoList = [
   {
@@ -47,7 +48,7 @@ const VideoScLps = () => {
     <section
       className="parent-box-video-sc-lps"
       aria-labelledby="sc-video-title">
-      <script type="application/ld+json">{JSON.stringify(videoData)}</script>
+      <script type="application/ld+json">{jsonLdString(videoData)}</script>
 
       <div className="sc-video-heading">
         <h2 id="sc-video-title" className="title-video-sc-lps">

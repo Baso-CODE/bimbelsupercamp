@@ -1,31 +1,17 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
-import axios from "axios";
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
 const ListKelHalamanSimakUi = () => {
   const [kelurahan, setKelurahan] = useState([]);
-  const { id, kecSlug } = useParams();
-
-  function useQuery() {
-    const { search } = useLocation();
-
-    return useMemo(() => new URLSearchParams(search), [search]);
-  }
-
-  const query = useQuery();
-  const axiosJWT = axios.create();
+  const { kecSlug } = useParams();
 
   useEffect(() => {
-    fetchKelurahan(id);
-  }, []);
-
-  const fetchKelurahan = () => {
     fetch(`https://apilps.edusmart-indonesia.com/kelurahan/${kecSlug}`)
       .then((res) => res.json())
       .then((data) => {
         setKelurahan(data);
       });
-  };
+  }, [kecSlug]);
   return (
     <div className="container-all-tab-lps">
       <div className="parent-list-kota-lps">

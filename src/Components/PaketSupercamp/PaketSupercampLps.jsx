@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./PaketSupercampLps.css";
 
 const WEBSITE_URL = "https://bimbelsupercamp.com/";
@@ -106,11 +106,7 @@ Mohon informasi mengenai ketersediaan kuota dan cara pendaftarannya. Terima kasi
 };
 
 const PaketSupercampLps = () => {
-  const [rotation, setRotation] = useState(0);
-
-  useEffect(() => {
-    setRotation(getRotationIndex());
-  }, []);
+  const [rotation] = useState(getRotationIndex);
 
   const earlyBirdCS = getCustomerService(0, rotation);
 

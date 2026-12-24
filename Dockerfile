@@ -1,27 +1,18 @@
-# ==============================
-# STAGE 1 - BUILD REACT VITE
-# ==============================
-FROM oven/bun:1 AS builder
+FROM oven/bun:1.4.5-debian AS builder
 
 WORKDIR /app
 
 COPY package.json bun.lock ./
-
-RUN bun install --frozen-lockfile
+RUN bun install --frozen-lockfile --ignore-scripts
 
 COPY . .
-
 RUN bun run build
 
-
-# ==============================
-# STAGE 2 - PRODUCTION NGINX
-# ==============================
 FROM nginx:stable-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-COPY --from=builder /app/dist /usr/share/nginx/html
+COPY security-headers.conf /etc/nginx/security-headers.conf
+COPY --from=builder /app/dist/ /usr/share/nginx/html/
 
 EXPOSE 80
 

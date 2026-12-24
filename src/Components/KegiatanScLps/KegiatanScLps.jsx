@@ -1,36 +1,36 @@
 import { useMemo, useState } from "react";
 import "./KegiatanScLps.css";
 
+const dataJogja = [
+  "jogja/kegiatan-wisata.webp",
+  "jogja/motivation-training.webp",
+  "jogja/fun-games-bersama-siswa.webp",
+  "jogja/campus-tour-rektor-ugm.webp",
+  "jogja/sesi-privat-one-on-one.webp",
+  "jogja/mini-games.webp",
+  "jogja/kegiatan-bimbingan-sistem-kelas.webp",
+  "jogja/campus-tour-ugm-fakultas-ekonomi-bisnis.webp",
+];
+
+const dataDepok = [
+  "depok/campus-tour-depan-kantor-rektor.webp",
+  "depok/campus-tour.webp",
+  "depok/kegiatan-belajar-karantina-one-on-one.webp",
+  "depok/kegiatan-belajar-karantina-sistem-kelas.webp",
+  "depok/konsultasi-progress-siswa.webp",
+  "depok/motivation-training.webp",
+  "depok/perjalanan-menuju-kampus.webp",
+  "depok/sesi-intensif-quiz-online.webp",
+  "depok/sesi-tryout-online-utbk-snbt.webp",
+  "depok/workshop-strategy-lolos-utbk.webp",
+  "depok/siswa-supercamp-2024.jpeg",
+  "depok/siswa-supercamp-2025.jpeg",
+];
+
 const KegiatanScLps = () => {
   const [activeLocation, setActiveLocation] = useState("depok");
 
   const basePath = "/images/kegiatan-supercamp/";
-
-  const dataJogja = [
-    "jogja/kegiatan-wisata.webp",
-    "jogja/motivation-training.webp",
-    "jogja/fun-games-bersama-siswa.webp",
-    "jogja/campus-tour-rektor-ugm.webp",
-    "jogja/sesi-privat-one-on-one.webp",
-    "jogja/mini-games.webp",
-    "jogja/kegiatan-bimbingan-sistem-kelas.webp",
-    "jogja/campus-tour-ugm-fakultas-ekonomi-bisnis.webp",
-  ];
-
-  const dataDepok = [
-    "depok/campus-tour-depan-kantor-rektor.webp",
-    "depok/campus-tour.webp",
-    "depok/kegiatan-belajar-karantina-one-on-one.webp",
-    "depok/kegiatan-belajar-karantina-sistem-kelas.webp",
-    "depok/konsultasi-progress-siswa.webp",
-    "depok/motivation-training.webp",
-    "depok/perjalanan-menuju-kampus.webp",
-    "depok/sesi-intensif-quiz-online.webp",
-    "depok/sesi-tryout-online-utbk-snbt.webp",
-    "depok/workshop-strategy-lolos-utbk.webp",
-    "depok/siswa-supercamp-2024.jpeg",
-    "depok/siswa-supercamp-2025.jpeg",
-  ];
 
   const currentImages = useMemo(
     () => (activeLocation === "depok" ? dataDepok : dataJogja),
