@@ -98,7 +98,7 @@ const HomePage = () => {
         <FasilitasSupercamp />
         <KerjasamaHotel />
         <TargetBelajarLps />
-        <FasilitasScLps />
+        <FasilitasScLps as="h1" />
         <PaketSupercampLps />
         <PaketBelajarSnbtNew />
         <WaktuPelaksanaanSc />

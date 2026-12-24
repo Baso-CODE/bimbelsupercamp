@@ -57,3 +57,11 @@ body {
     padding-top: 90px;
   }
 }
+
+/* Heading yang dulunya h1 (diubah ke h2 demi SEO): pertahankan ukuran bawaan h1 */
+:where(.was-h1) {
+  font-size: 2em;
+}
+:where(article, aside, nav, section) :where(.was-h1) {
+  font-size: 1.5em;
+}

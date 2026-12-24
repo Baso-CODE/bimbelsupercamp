@@ -107,7 +107,7 @@ const HalamanSimakUi = () => {
       <BenefitScLps />
       <KerjasamaHotel />
       <TargetBelajarLps />
-      <FasilitasScLps />
+      <FasilitasScLps as="h1" />
       <PaketSupercampLps />
       <PaketBelajarSnbtNew />
       <WaktuPelaksanaanSc />

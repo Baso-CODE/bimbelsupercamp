@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
 export default function NotFound() {
@@ -12,6 +13,11 @@ export default function NotFound() {
         textAlign: "center",
         padding: "40px 20px",
       }}>
+      <Helmet>
+        <title>404 - Halaman Tidak Ditemukan | Bimbel Supercamp</title>
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
+
       <h1>404 - Halaman Tidak Ditemukan</h1>
 
       <p>Maaf, halaman yang Anda cari tidak tersedia.</p>

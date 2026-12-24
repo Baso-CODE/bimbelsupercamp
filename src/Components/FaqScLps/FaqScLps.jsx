@@ -16,7 +16,7 @@ const FaqScLps = () => {
   return (
     <React.Fragment>
       <div className="parent-faq-sc-lps">
-        <h1 className="title-faq-sc-lps">FREQUENTLY ASKED QUESTION</h1>
+        <h2 className="title-faq-sc-lps was-h1">FREQUENTLY ASKED QUESTION</h2>
         <div className="accordion-container-lps">
           <div
             className="accordion-header-lps"

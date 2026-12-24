@@ -6,14 +6,16 @@ import dave_3 from "../../assets/Supercamp/venue/sc_lps_3.jpeg";
 import dave_4 from "../../assets/Supercamp/venue/sc_lps_4.png";
 import "./FasilitasScLps.css";
 
-const FasilitasScLps = () => {
+const FasilitasScLps = ({ as = "h2" }) => {
+  const Heading = as;
+
   return (
     <React.Fragment>
       <div className="parent-fasilitas-supercamp-lps">
         <div className="box-fasilitas-sc-lps">
-          <h1 className="title-fasilitas-sc-lps">
+          <Heading className="title-fasilitas-sc-lps was-h1">
             Fasilitas Super dari Supercamp
-          </h1>
+          </Heading>
 
           <div className="child-box-fasilitas-sc-lps">
             <img
